@@ -1,0 +1,42 @@
+import { Component } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+import { CommonModule } from '@angular/common';
+import { UserContextService } from '../../services/user-context.service';
+import { Observable } from 'rxjs';
+import { UserProfile } from '../../services/user.service';
+import { ThemeService } from '../../services/theme.service';
+
+@Component({
+  selector: 'app-header',
+  standalone: true,
+  imports: [CommonModule, RouterLink, RouterLinkActive],
+  templateUrl: './header.html',
+  styleUrls: ['./header.scss']
+})
+export class Header {
+  user$: Observable<UserProfile | null>;
+
+  constructor(
+    private authService: AuthService,
+    private userContext: UserContextService,
+    private themeService: ThemeService,
+    private router: Router
+  ) {
+    this.user$ = this.userContext.user$;
+  }
+
+  toggleTheme() {
+    this.themeService.toggleTheme();
+  }
+  
+  get isAuthenticated(): boolean {
+    return this.authService.isAuthenticated();
+  }
+
+  logout() {
+    this.authService.logout();
+    this.userContext.clearUser();
+    this.router.navigate(['/login']);
+  }
+}
