@@ -5,3 +5,13 @@
   box-sizing: border-box;
   font-family:Verdana, Geneva, Tahoma, sans-serif
 }
+
+body.light {
+  background-color: #f5f5f5;
+  color: #1e1e1e;
+}
+
+body.dark {
+  background-color:gray;
+  color:rgb(255, 200, 0);
+}

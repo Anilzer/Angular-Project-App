@@ -1,23 +1,38 @@
 <header class="header">
-    <div class="header-content">
-        <div class="logo">
-            <a href="/">Angular</a>
-        </div>
-        <nav class="nav-links">
-            <ul>
-                <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
-                <li><a routerLink="/about" routerLinkActive="active">About</a></li>
-
-                <ng-container *ngIf="!isAuthenticated; else authed">
-                    <li><a routerLink="/register" routerLinkActive="active">Register</a></li>
-                    <li><a routerLink="/login" routerLinkActive="active">Login</a></li>
-                </ng-container>
-
-                <ng-template #authed>
-                    <li><a routerLink="/profile" routerLinkActive="active">Profile</a></li>
-                    <li><a (click)="logout()">Logout</a></li>
-                </ng-template>
-            </ul>
-        </nav>
+  <div class="header-content">
+    <div class="logo">
+      <a routerLink="/">Angular</a>
     </div>
+    <nav class="nav-links">
+      <ul>
+        <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
+        <li><a routerLink="/about" routerLinkActive="active">About</a></li>
+
+        <ng-container *ngIf="!isAuthenticated; else authed">
+          <li><a routerLink="/register" routerLinkActive="active">Register</a></li>
+          <li><a routerLink="/login" routerLinkActive="active">Login</a></li>
+        </ng-container>
+
+      <ng-template #authed>
+        <ng-container *ngIf="user$ | async as user">
+          <li class="user-info">
+            <img [src]="user.avatarUrl || 'https://cdn-icons-png.flaticon.com/512/149/149071.png'" alt="Avatar" width="32"
+              height="32" style="border-radius: 50%; margin-right: 8px;" />
+            <span>{{ user.name || 'Utilisateur' }}</span>
+            <span *ngIf="user.role">({{ user.role }})</span>
+          </li>
+      
+          <li><a routerLink="/profile" routerLinkActive="active">Profile</a></li>
+          <li><a (click)="logout()" style="cursor:pointer;">Logout</a></li>
+          <li>
+            <button (click)="toggleTheme()" style="cursor:pointer; background:none; border:none; color:#fff;">
+              🌓 Thème
+            </button>
+          </li>
+        </ng-container>
+      </ng-template>
+
+      </ul>
+    </nav>
+  </div>
 </header>
